@@ -47,7 +47,7 @@ for pid, host, gen, s1, s2 in initial:
 # Iterative computation
 def evaluate(record, k):
     pid, host, gen, s1, s2 = record
-    # time.sleep(8) # task retry demo
+    time.sleep(3)
     return (pid, host, gen, s2 + k * s1)
 
 
@@ -95,4 +95,3 @@ for k in range(1, 4):
 print("\n===== EXPERIMENT FINISHED =====")
 
 sc.stop()
-

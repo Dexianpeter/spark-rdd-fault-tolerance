@@ -42,8 +42,6 @@ src/resume
 
 # Temporary logs
 *.log
-!results/baseline.log
-!results/failure.log
 
 # PowerPoint temporary files
 ~$*.pptx
