@@ -1,0 +1,53 @@
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Python virtual environment
+.venv/
+venv/
+
+# Environment variables and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+service-account*.json
+
+# Docker image archives
+*.tar
+*.tar.gz
+
+# Spark temporary files
+spark-warehouse/
+spark-events/
+spark-temp/
+metastore_db/
+derby.log
+
+# IDE and editor
+.vscode/
+.idea/
+*.swp
+*~
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Temporary demo signals
+src/resume
+
+# Temporary logs
+*.log
+!results/baseline.log
+!results/failure.log
+
+# PowerPoint temporary files
+~$*.pptx
+
+# Backup files
+*.bak
+*.zip

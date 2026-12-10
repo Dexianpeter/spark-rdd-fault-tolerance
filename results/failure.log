@@ -1,0 +1,104 @@
+26/12/10 01:58:17 INFO SparkContext: Running Spark version 3.5.9
+26/12/10 01:58:17 INFO SparkContext: OS info Linux, 7.0.0-1021-gcp, amd64
+26/12/10 01:58:17 INFO SparkContext: Java version 17.0.21.1
+26/12/10 01:58:17 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/10 01:58:17 INFO ResourceUtils: ==============================================================
+26/12/10 01:58:17 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/10 01:58:17 INFO ResourceUtils: ==============================================================
+26/12/10 01:58:17 INFO SparkContext: Submitted application: RDD-Fault-Tolerance
+26/12/10 01:58:17 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/10 01:58:17 INFO ResourceProfile: Limiting resource is cpus at 1 tasks per executor
+26/12/10 01:58:17 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/10 01:58:17 INFO SecurityManager: Changing view acls to: spark
+26/12/10 01:58:17 INFO SecurityManager: Changing modify acls to: spark
+26/12/10 01:58:17 INFO SecurityManager: Changing view acls groups to: 
+26/12/10 01:58:17 INFO SecurityManager: Changing modify acls groups to: 
+26/12/10 01:58:17 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: spark; groups with view permissions: EMPTY; users with modify permissions: spark; groups with modify permissions: EMPTY
+26/12/10 01:58:18 INFO Utils: Successfully started service 'sparkDriver' on port 45585.
+26/12/10 01:58:18 INFO SparkEnv: Registering MapOutputTracker
+26/12/10 01:58:18 INFO SparkEnv: Registering BlockManagerMaster
+26/12/10 01:58:18 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/10 01:58:18 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/10 01:58:18 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/10 01:58:18 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-0d21a5d1-a125-4d08-9f1c-c32f6f36cdc4
+26/12/10 01:58:18 INFO MemoryStore: MemoryStore started with capacity 434.4 MiB
+26/12/10 01:58:18 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/10 01:58:18 INFO JettyUtils: Start Jetty 10.140.0.2:4040 for SparkUI
+26/12/10 01:58:18 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/10 01:58:19 INFO StandaloneAppClient$ClientEndpoint: Connecting to master spark://10.140.0.2:7077...
+26/12/10 01:58:19 INFO TransportClientFactory: Successfully created connection to /10.140.0.2:7077 after 51 ms (0 ms spent in bootstraps)
+26/12/10 01:58:19 INFO StandaloneSchedulerBackend: Connected to Spark cluster with app ID app-20261210015819-0000
+26/12/10 01:58:19 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 39495.
+26/12/10 01:58:19 INFO NettyBlockTransferService: Server created on 10.140.0.2 0.0.0.0:39495
+26/12/10 01:58:19 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/10 01:58:19 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261210015819-0000/0 on worker-20261210014906-10.140.0.3-32953 (10.140.0.3:32953) with 1 core(s)
+26/12/10 01:58:19 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 10.140.0.2, 39495, None)
+26/12/10 01:58:19 INFO StandaloneSchedulerBackend: Granted executor ID app-20261210015819-0000/0 on hostPort 10.140.0.3:32953 with 1 core(s), 1024.0 MiB RAM
+26/12/10 01:58:19 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261210015819-0000/1 on worker-20261210014850-10.140.0.4-44751 (10.140.0.4:44751) with 1 core(s)
+26/12/10 01:58:19 INFO StandaloneSchedulerBackend: Granted executor ID app-20261210015819-0000/1 on hostPort 10.140.0.4:44751 with 1 core(s), 1024.0 MiB RAM
+26/12/10 01:58:19 INFO BlockManagerMasterEndpoint: Registering block manager 10.140.0.2:39495 with 434.4 MiB RAM, BlockManagerId(driver, 10.140.0.2, 39495, None)
+26/12/10 01:58:19 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 10.140.0.2, 39495, None)
+26/12/10 01:58:19 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 10.140.0.2, 39495, None)
+26/12/10 01:58:20 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261210015819-0000/0 is now RUNNING
+26/12/10 01:58:20 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261210015819-0000/1 is now RUNNING
+26/12/10 01:58:20 INFO StandaloneSchedulerBackend: SchedulerBackend is ready for scheduling beginning after reached minRegisteredResourcesRatio: 0.0
+
+===== RDD LINEAGE =====
+(8) PythonRDD[1] at RDD at PythonRDD.scala:53 [Memory Serialized 1x Replicated]
+ |  ParallelCollectionRDD[0] at readRDDFromFile at PythonRDD.scala:289 [Memory Serialized 1x Replicated]
+
+===== CACHE WARMUP =====
+P0 | Host=spark-worker-2 | ID=b411f2f3
+P1 | Host=spark-worker-1 | ID=8bc11b5c
+P2 | Host=spark-worker-2 | ID=d8e24028
+P3 | Host=spark-worker-1 | ID=ea9c4c48
+P4 | Host=spark-worker-2 | ID=cc461fcc
+P5 | Host=spark-worker-1 | ID=b6b6e52d
+P6 | Host=spark-worker-2 | ID=81d1a2b9
+P7 | Host=spark-worker-1 | ID=121b7fa2
+
+===== ROUND 1 START =====
+Round 1 Time: 32.97s
+Result: 170666666640000
+Correctness: PASS
+P0 | spark-worker-2 | ID=b411f2f3 | REUSED
+P1 | spark-worker-1 | ID=8bc11b5c | REUSED
+P2 | spark-worker-2 | ID=d8e24028 | REUSED
+P3 | spark-worker-1 | ID=ea9c4c48 | REUSED
+P4 | spark-worker-2 | ID=cc461fcc | REUSED
+P5 | spark-worker-1 | ID=b6b6e52d | REUSED
+P6 | spark-worker-2 | ID=81d1a2b9 | REUSED
+P7 | spark-worker-1 | ID=121b7fa2 | REUSED
+
+===== ROUND 2 START =====
+26/12/10 02:00:41 ERROR TaskSchedulerImpl: Lost executor 0 on 10.140.0.3: worker lost: Not receiving heartbeat for 60 seconds
+26/12/10 02:00:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_1_1 !
+26/12/10 02:00:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_1_7 !
+26/12/10 02:00:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_1_3 !
+26/12/10 02:00:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_1_5 !
+Round 2 Time: 99.11s
+Result: 170669866600000
+Correctness: PASS
+P0 | spark-worker-2 | ID=b411f2f3 | REUSED
+P1 | spark-worker-1 | ID=8bc11b5c | REUSED
+P2 | spark-worker-2 | ID=d8e24028 | REUSED
+P3 | spark-worker-1 | ID=ea9c4c48 | REUSED
+P4 | spark-worker-2 | ID=cc461fcc | REUSED
+P5 | spark-worker-1 | ID=b6b6e52d | REUSED
+P6 | spark-worker-2 | ID=81d1a2b9 | REUSED
+P7 | spark-worker-2 | ID=f0aee4da | RECOMPUTED
+
+===== ROUND 3 START =====
+Round 3 Time: 74.89s
+Result: 170673066560000
+Correctness: PASS
+P0 | spark-worker-2 | ID=b411f2f3 | REUSED
+P1 | spark-worker-2 | ID=ea9b280f | RECOMPUTED
+P2 | spark-worker-2 | ID=d8e24028 | REUSED
+P3 | spark-worker-2 | ID=be5075bc | RECOMPUTED
+P4 | spark-worker-2 | ID=cc461fcc | REUSED
+P5 | spark-worker-2 | ID=77fb50b5 | RECOMPUTED
+P6 | spark-worker-2 | ID=81d1a2b9 | REUSED
+P7 | spark-worker-2 | ID=f0aee4da | RECOMPUTED
+
+===== EXPERIMENT FINISHED =====
