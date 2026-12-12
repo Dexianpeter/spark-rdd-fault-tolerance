@@ -6,9 +6,11 @@ from pyspark import SparkConf, SparkContext, StorageLevel
 
 N = 80_000
 PARTITIONS = 8
+CACHE_SECONDS = 2
 
 
 def compute_partition(pid, values):
+    time.sleep(CACHE_SECONDS)  # Simulate work on cache creation and recovery.
     count = total = squares = 0
     for x in values:
         count += 1
@@ -73,8 +75,9 @@ def run(sc):
         print(f"Result: {sum(row[4] for row in rows)}")
         print("Correctness: PASS")
         print(f"Changed since previous round: {changed} ({len(changed)}/{PARTITIONS})")
+        print(f"Simulated cache work: {len(changed)} x {CACHE_SECONDS}s = {len(changed) * CACHE_SECONDS} task-seconds")
         if k < 3:
-            prompt = "Stop Worker 1, then press Enter" if k == 1 else "Press Enter for Round 3"
+            prompt = "Suspend Worker 1 in GCP, wait for Lost executor, then press Enter" if k == 1 else "Press Enter for Round 3"
             print(f"[Demo]: {prompt}...", flush=True)
             with open("/dev/tty") as tty:
                 if not tty.readline():

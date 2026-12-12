@@ -13,6 +13,7 @@ PARTITIONS = 8
 
 # Simulate expensive computation
 def compute_partition(index, iterator):
+    time.sleep(2)  # Simulate work on cache creation and recovery.
     host = socket.gethostname()
     data = list(iterator)
 
