@@ -22,6 +22,7 @@ fi
 docker run -d \
     --name spark-master \
     --network host \
+    -e SPARK_MASTER_OPTS="-Dspark.worker.timeout=10" \
     -e SPARK_LOCAL_IP="$MASTER_IP" \
     -v "$PROJECT_DIR/src:/app" \
     --entrypoint /opt/spark/bin/spark-class \

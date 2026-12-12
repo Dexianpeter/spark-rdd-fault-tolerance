@@ -95,7 +95,9 @@ chmod +x scripts/*.sh
 ./scripts/start_worker.sh 2 10.140.0.4
 ```
 
-啟動腳本會在本機沒有 `spark-rdd:1.0` 時依 Dockerfile 建置映像，並建立或啟動對應 Container。已存在的 Container 會直接啟動，不會自動更新其設定。
+啟動腳本會在本機沒有 `spark-rdd:1.0` 時依 Dockerfile 建置映像，並建立或啟動對應 Container。
+
+Master 和兩台 Worker 都使用 `spark.worker.timeout=10`。Worker 每 2.5 秒傳送一次心跳。Master 每 10 秒檢查一次，若距離上次心跳已超過 10 秒，就會判定該 Worker 失聯。
 
 ### 確認叢集狀態
 
@@ -198,7 +200,7 @@ Wide 的 `REUSED` 和 `RECOMPUTED` 則與上一輪比較，第一輪比較 Warmu
 1. 確認 `RDD LINEAGE` 與 `CACHE WARMUP` 輸出，記錄分區的 Host 及 Generation ID。
 2. 觀察 Round 1，預期正常快取情況下各分區為 `REUSED`，且數值驗證通過。
 3. Round 1 結束出現 `[Demo]: Stop Worker 1, then press Enter...` 時，停止 Worker 1 VM（或停止該 VM 上的 `spark-worker-1` Container）。保持 Master 與 Worker 2 運行。
-4. 等待 Driver 偵測 Executor 遺失，再按 Enter 開始 Round 2。
+4. 等待 Master VM 的 Demo 終端機顯示 `Lost executor`，再按 Enter 開始 Round 2。
 5. 觀察缺失分區是否出現新的 Generation ID、存活分區是否保留原 ID，並確認 `Correctness: PASS`。
 6. Round 2 結束按 Enter 進入 Round 3；不需再次停止 Worker。Round 3 結束時，Narrow 需再按一次 Enter，Wide 自動結束。兩組程式輸出 `EXPERIMENT FINISHED` 並停止 SparkContext。
 

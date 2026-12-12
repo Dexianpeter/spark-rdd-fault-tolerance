@@ -31,6 +31,7 @@ fi
 docker run -d \
     --name "$CONTAINER_NAME" \
     --network host \
+    -e SPARK_WORKER_OPTS="-Dspark.worker.timeout=10" \
     -e SPARK_LOCAL_IP="$WORKER_IP" \
     --entrypoint /opt/spark/bin/spark-class \
     spark-rdd:1.0 \
