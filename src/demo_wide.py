@@ -6,11 +6,11 @@ from pyspark import SparkConf, SparkContext, StorageLevel
 
 N = 80_000
 PARTITIONS = 8
-CACHE_SECONDS = 2
+STEP_SECONDS = 1
 
 
 def compute_partition(pid, values):
-    time.sleep(CACHE_SECONDS)  # Simulate work on cache creation and recovery.
+    time.sleep(STEP_SECONDS)  # Simulate work on cache creation and recovery.
     count = total = squares = 0
     for x in values:
         count += 1
@@ -21,11 +21,12 @@ def compute_partition(pid, values):
 
 def evaluate(record, k):
     pid, host, generation, count, total, squares = record
-    time.sleep(3)
+    time.sleep(STEP_SECONDS)
     return pid, host, generation, count, squares + k * total
 
 
 def run(sc):
+    print(f"Simulated delay per partition: cache={STEP_SECONDS}s, evaluate={STEP_SECONDS}s", flush=True)
     # Each source partition contributes to every destination partition.
     shuffled = (sc.parallelize(range(N), PARTITIONS)
                 .map(lambda x: (x % PARTITIONS, x))
@@ -75,13 +76,16 @@ def run(sc):
         print(f"Result: {sum(row[4] for row in rows)}")
         print("Correctness: PASS")
         print(f"Changed since previous round: {changed} ({len(changed)}/{PARTITIONS})")
-        print(f"Simulated cache work: {len(changed)} x {CACHE_SECONDS}s = {len(changed) * CACHE_SECONDS} task-seconds")
-        if k < 3:
-            prompt = "Suspend Worker 1 in GCP, wait for Lost executor, then press Enter" if k == 1 else "Press Enter for Round 3"
-            print(f"[Demo]: {prompt}...", flush=True)
-            with open("/dev/tty") as tty:
-                if not tty.readline():
-                    raise EOFError("Interactive terminal closed")
+        print(f"Simulated cache work: {len(changed)} x {STEP_SECONDS}s = {len(changed) * STEP_SECONDS} task-seconds")
+        prompt = {
+            1: "Suspend Worker 1 in GCP, wait for Lost executor, then press Enter",
+            2: "Press Enter for Round 3",
+            3: "Inspect Spark UI, then press Enter to finish",
+        }[k]
+        print(f"[Demo]: {prompt}...", flush=True)
+        with open("/dev/tty") as tty:
+            if not tty.readline():
+                raise EOFError("Interactive terminal closed")
 
     print("\n===== EXPERIMENT FINISHED =====")
 

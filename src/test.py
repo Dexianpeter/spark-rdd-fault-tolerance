@@ -10,7 +10,7 @@ def process(index, iterator):
     hostname = socket.gethostname()
     values = list(iterator)
 
-    time.sleep(3)
+    time.sleep(1)
 
     yield (index, hostname, sum(values))
 
@@ -33,5 +33,4 @@ assert len(hosts) == 2
 
 print("Multi-VM Cluster Test Passed!")
 
-time.sleep(60)
 sc.stop()

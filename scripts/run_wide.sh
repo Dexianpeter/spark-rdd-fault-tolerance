@@ -4,6 +4,11 @@ set -e
 
 MASTER_IP="10.140.0.2"
 
+if (( $# )); then
+    echo "Usage: $0" >&2
+    exit 2
+fi
+
 docker exec -it spark-master \
     /opt/spark/bin/spark-submit \
     --master "spark://$MASTER_IP:7077" \
